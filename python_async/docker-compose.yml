@@ -1,0 +1,17 @@
+services:
+  python_async:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: python_async:latest
+    container_name: python_async
+    volumes:
+      - .:/app                             # useful to dev
+      - /app/.venv
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    stdin_open: true   # equivalent to -it
+    tty: true
+    env_file:
+      - .env  # Docker reads this from the host, not container

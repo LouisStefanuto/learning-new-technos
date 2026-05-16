@@ -1,0 +1,69 @@
+[project]
+name = "python_async"
+version = "0.0.1"
+description = "Experimenting with python async features."
+authors = [
+  {name = "Louis Stefanuto", email = "me@email.com"}
+]
+license = "MIT"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi[standard]>=0.136.1",
+    "typer>=0.25.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.0",
+]
+
+[project.scripts]
+python_async = "python_async.cli:app"
+
+[tool.pytest.ini_options]
+addopts = "--cov=src/python_async --cov-report=xml"
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = ["$MYPY_CONFIG_FILE_DIR"]
+strict = true
+plugins = ["pydantic.mypy"]
+
+[tool.ruff]
+extend-include = ["*.ipynb"]  # lint and format jupyer notebooks
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle (Error)
+    'YTT', # flake8-2020
+    "F",   # Pyflakes
+    "I",   # isort
+    "D",   # lint docstring style (google, no types) and
+    "ANN", # enforce type annotations
+    "UP",  # pyupgrade
+    'B',   # flake8-bugbear
+    "A",   # flake8-builtins
+    'C4',  # flake8-comprehensions
+    "DTZ", # flake8-datetimez
+    "Q",   # flake8-quotes
+    'PIE', # flake8-pie
+]
+ignore = [
+    "D1",  # don't require docstrings, only lint existing ones
+    "E501" # checks for lines that exceed the specified maximum character length
+]
+
+[tool.commitizen]
+name = "cz_customize"
+customize = {schema_pattern = "^(build|bump|chore|ci|docs|feat|fix|perf|refactor|revert|style|test|exp)(\\(.+\\))?!?: .+"}
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/python_async"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
